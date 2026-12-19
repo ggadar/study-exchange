@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Study Exchange — Учимся вместе. Растём вместе.</title>
+<meta name="claude:search" content="Веб-приложение Study Exchange для школьников: поиск партнёров по предметам, обмен знаниями, Комната фокуса с рабочим таймером, прогресс за неделю, награды в кредитах обмена и тарифы. Светлый фиолетовый интерфейс с боковым меню, похож на учебный дашборд.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ff;--card:#fff;--ink:#1d1840;--mute:#6b6790;--p:#6c47ff;--p2:#8b6dff;--pl:#ebe6ff;--mint:#dff7ee;--mintd:#17a673;--peach:#fff0da;--line:#e4def8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14112b;--card:#1e1a40;--ink:#f1eeff;--mute:#a9a4d0;--pl:#2b2559;--mint:#143a33;--peach:#3b2f1a;--line:#322c63}}
+:root[data-theme="dark"]{--bg:#14112b;--card:#1e1a40;--ink:#f1eeff;--mute:#a9a4d0;--pl:#2b2559;--mint:#143a33;--peach:#3b2f1a;--line:#322c63}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.5}
+button,input,select{font:inherit;color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100%}
+.side{background:var(--card);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;align-self:start;height:max-content;min-height:100%}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;line-height:1.05;margin:0 8px 26px;font-size:19px}
+.side a.n{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;color:var(--mute);text-decoration:none;font-weight:700;margin-bottom:4px}
+.side a.n.on{background:var(--pl);color:var(--p)}.side a.n:hover{color:var(--p)}
+.sbox{margin-top:26px;background:var(--pl);border-radius:22px;padding:18px;text-align:center;font-weight:800}
+.sbox small{display:block;color:var(--mute);font-weight:500;margin:4px 0 12px}
+main{padding:20px 28px 40px;min-width:0}
+.top{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.search{flex:1;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:12px 20px;width:100%}
+.cr{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-weight:800;margin-left:auto;white-space:nowrap}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px}
+h1{margin:0 0 10px;font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.02em}h1 span{color:var(--p)}
+h2{margin:0 0 6px;font-size:26px;letter-spacing:-.01em}h3{margin:0 0 8px;font-size:18px}.sub{color:var(--mute);margin:0 0 20px}
+.btn{display:inline-block;background:var(--p);color:#fff;border:0;border-radius:99px;padding:12px 24px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:#5a37e6}.btn.o{background:transparent;color:var(--p);border:2px solid var(--p)}.btn.s{padding:8px 18px;font-size:14px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.g{display:grid;gap:18px}.g2{grid-template-columns:1.9fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g22{grid-template-columns:1fr 1fr}
+.hero{background:linear-gradient(120deg,#e6e0ff,#cfe5ff 60%,#d9f5ea);padding:36px;position:relative;overflow:hidden;min-height:260px}
+.hero p{max-width:34ch;font-size:17px;margin:0 0 20px}.hero::after{content:"";position:absolute;right:-40px;top:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9,#8b6dff44)}
+.book{position:absolute;right:46px;bottom:26px;z-index:1;opacity:.95}
+.sc{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border-radius:24px;padding:20px}.sc .i{font-size:30px}.sc small{color:var(--mute);display:block}
+.sc.a{background:var(--pl)}.sc.b{background:var(--mint)}.sc.c{background:var(--peach)}
+.ring{--v:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--p) calc(var(--v)*1%),var(--pl) 0);display:grid;place-items:center;flex:none}
+.ring b{width:70px;height:70px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:20px}
+.stat{display:flex;gap:10px;align-items:center;margin:8px 0}.stat b{display:block;font-size:18px}.stat small{color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.chip{background:var(--pl);color:var(--p);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}.chip.m{background:var(--mint);color:var(--mintd)}
+.rec{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:12px}.rec .ic{width:52px;height:52px;border-radius:16px;background:var(--p);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}.rec div:nth-child(2){flex:1}
+.sel{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:16px}.sel label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:700}
+select,.inp{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.step{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}.step div{background:var(--pl);color:var(--mute);border-radius:14px;padding:10px;font-size:14px;font-weight:700;text-align:center}.step div.on{background:var(--p);color:#fff}
+.stu{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.stu .x{flex:1;min-width:0}.stu b{font-size:16px}
+.fr{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.timer{position:relative;width:250px;height:250px}.timer svg{transform:rotate(-90deg)}.timer .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:46px;font-weight:800;font-variant-numeric:tabular-nums}.timer small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+.stages{display:grid;gap:8px;margin:0 0 18px;padding:0;list-style:none}.stages li{display:flex;justify-content:space-between;padding:11px 16px;border-radius:14px;background:var(--pl);color:var(--mute);font-weight:500}.stages li.on{background:var(--p);color:#fff;font-weight:700}.stages li.done{opacity:.5;text-decoration:line-through}
+.msg{margin-top:12px;font-weight:700;color:var(--mintd);min-height:24px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:10px}.bars div{flex:1;text-align:center;font-size:12px;color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bars i{display:block;background:var(--p2);border-radius:10px 10px 4px 4px;margin-bottom:6px;min-height:4px}
+.tog{display:inline-flex;background:var(--pl);border-radius:99px;padding:4px;margin-bottom:20px}.tog button{border:0;background:none;color:var(--mute);padding:8px 18px;border-radius:99px;font-weight:700;cursor:pointer}.tog button[aria-pressed="true"]{background:var(--p);color:#fff}
+.plan{display:flex;flex-direction:column}.plan.hot{border:2px solid var(--p)}.price{font-size:26px;font-weight:800;line-height:1.1}.price small{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:4px}
+.plan ul{padding-left:18px;color:var(--mute);font-size:14.5px;flex:1}.note{font-size:12.5px;color:var(--mute);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}.fr{grid-template-columns:1fr}.timer{margin:0 auto}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--line);min-height:0}.side .logo,.sbox{display:none}.side a.n{flex:1;flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;margin:0;text-align:center}main{padding:16px 16px 100px}.hero{padding:26px}.book{display:none}}
+@media(max-width:560px){.g2,.g3,.g4,.g22{grid-template-columns:1fr}.step{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="logo"><svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 8c5-2 9-1 13 2v18c-4-3-8-4-13-2z" fill="#6c47ff"/><path d="M30 8c-5-2-9-1-13 2v18c4-3 8-4 13-2z" fill="#9a82ff"/></svg><span>Study<br>Exchange</span></div>
+<a class="n" href="#home" data-v="home"><span>🏠</span>Главная</a>
+<a class="n" href="#exchange" data-v="exchange"><span>👥</span>Обмен</a>
+<a class="n" href="#focus" data-v="focus"><span>⏱</span>Комната фокуса</a>
+<a class="n" href="#progress" data-v="progress"><span>📊</span>Прогресс</a>
+<a class="n" href="#rewards" data-v="rewards"><span>🎁</span>Награды</a>
+<a class="n" href="#plans" data-v="plans"><span>💎</span>Тарифы</a>
+<div class="sbox">🏆<br>Учимся вместе.<br>Растём вместе.<small>Базовая версия бесплатна</small><a class="btn s" href="#exchange">Найти партнёра</a></div>
+</aside>
+<main>
+<div class="top"><input class="search" id="gs" type="search" placeholder="Поиск партнёров, предметов…" aria-label="Поиск"><div class="cr">💎 <span class="bal">320</span></div><div class="av" style="background:#6c47ff" title="Ваш профиль">Я</div></div>
+
+<section class="view" id="v-home">
+<div class="g g2">
+<div class="card hero"><h1>Study <span>Exchange</span></h1><h2>Учимся вместе.<br>Растём вместе.</h2><p>Находите партнёров, фокусируйтесь лучше и достигайте большего.</p><a class="btn" href="#exchange">Найти партнёра →</a>
+<svg class="book" width="190" height="150" viewBox="0 0 190 150" aria-hidden="true"><path d="M10 30c40-14 70-8 85 8v100c-15-14-45-20-85-8z" fill="#6c47ff"/><path d="M180 30c-40-14-70-8-85 8v100c15-14 45-20 85-8z" fill="#9a82ff"/><path d="M28 55c25-6 40-4 55 4M28 78c25-6 40-4 55 4M107 59c15-8 30-10 55-4M107 82c15-8 30-10 55-4" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/></svg></div>
+<div class="card"><h3>🔥 Ваш фокус сегодня</h3><div class="row" style="display:flex;gap:14px;align-items:center;margin:14px 0"><div><b style="font-size:34px" class="mclk">30:00</b><div class="sub mst" style="margin:0">Готовы начать</div></div><div class="ring mring"><b>▶</b></div></div><a class="btn s" href="#focus">В комнату фокуса</a><div class="note">☕ 5 минут перерыва после сессии</div></div>
+</div>
+<div class="g g3" style="margin:18px 0"><a class="card sc a" href="#exchange"><span class="i">👥</span><div><b>Обмен</b><small>Найти партнёров и поделиться знаниями</small></div></a><a class="card sc b" href="#focus"><span class="i">⏱</span><div><b>Комната фокуса</b><small>Сессии с умным таймером</small></div></a><a class="card sc c" href="#rewards"><span class="i">🏆</span><div><b>Награды</b><small>Зарабатывайте кредиты и открывайте оформление</small></div></a></div>
+<div class="g g22"><div class="card"><h3>📊 Ваш прогресс · эта неделя</h3><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div class="ring fring"><b>78%</b></div><div><div class="stat">⏱<div><b class="hm">12 ч 30 м</b><small>Время учёбы</small></div></div><div class="stat">✅<div><b class="ss">8</b><small>Завершённых сессий</small></div></div><div class="stat">⭐<div><b class="bal">320</b><small>Кредиты обмена</small></div></div></div></div></div>
+<div class="card"><h3>⭐ Рекомендуем вам</h3><div class="rec"><div class="ic">π</div><div><b>Математика: алгебра</b><br><span class="sub" style="margin:0;font-size:14px">Ищу партнёра для практики</span></div><button class="btn s" data-q="Математика">Найти</button></div><div class="rec"><div class="ic">En</div><div><b>Практика английского</b><br><span class="sub" style="margin:0;font-size:14px">Разговорная практика вдвоём</span></div><button class="btn s" data-q="Английский">Найти</button></div></div></div>
+</section>
+
+<section class="view" id="v-exchange">
+<h2>Обмен</h2><p class="sub">Найдите ученика, который силён там, где вам сложно, и которому нужна ваша помощь. Профили ниже — демо-данные.</p>
+<div class="step" id="xs"><div>1. Поиск</div><div>2. Договорённость</div><div>3. Сессия 30 мин</div><div>4. Кредиты</div></div>
+<div class="g g2"><div class="card"><div class="sel"><label>Я могу научить<select id="mt"></select></label><label>Хочу подтянуть<select id="ml"></select></label><label>Поиск<input class="inp" id="xq" placeholder="Имя или предмет"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="xp"> Только идеальный обмен</label></div><div id="xl"></div></div>
+<div class="card"><h3>Мои обмены</h3><div id="xr"><p class="sub">Пока пусто. Нажмите «Предложить обмен» у любого ученика.</p></div></div></div>
+</section>
+
+<section class="view" id="v-focus">
+<h2>Комната фокуса</h2><p class="sub" id="fp">Сессия на 30 минут: таймер, этапы и никаких отвлекающих уведомлений.</p>
+<div class="card fr"><div class="timer"><svg width="250" height="250" viewBox="0 0 250 250" aria-hidden="true"><circle cx="125" cy="125" r="108" fill="none" stroke="var(--pl)" stroke-width="16"/><circle id="arc" cx="125" cy="125" r="108" fill="none" stroke="var(--p)" stroke-width="16" stroke-linecap="round" stroke-dasharray="678.6" stroke-dashoffset="0"/></svg><div class="t"><div><span id="clk">30:00</span><small id="stl">Готовы начать</small></div></div></div>
+<div><ul class="stages" id="stg"></ul><button class="btn" id="go">Начать сессию</button> <button class="btn o" id="rs">Сбросить</button> <button class="btn o" id="br">☕ Перерыв 5 мин</button>
+<div style="margin-top:14px"><label style="color:var(--mute);font-size:14px"><input type="checkbox" id="dm"> Демо-режим для презентации: секунды идут в 60 раз быстрее</label></div><div class="msg" id="fm" aria-live="polite"></div></div></div>
+</section>
+
+<section class="view" id="v-progress"><h2>Прогресс</h2><p class="sub">Минуты учёбы по дням недели. Данные обновляются после каждой завершённой сессии.</p>
+<div class="g g2"><div class="card"><h3>Время учёбы, мин</h3><div class="bars" id="bars"></div></div><div class="card"><div class="ring fring" style="margin:0 auto 14px"><b>78%</b></div><p style="text-align:center;margin:0 0 14px"><b>Индекс фокуса</b></p><div class="stat">⏱<div><b class="hm"></b><small>Время учёбы</small></div></div><div class="stat">✅<div><b class="ss"></b><small>Сессий завершено</small></div></div><div class="stat">⭐<div><b class="bal"></b><small>Кредиты обмена</small></div></div></div></div>
+</section>
+
+<section class="view" id="v-rewards"><h2>Награды</h2><p class="sub">Тратьте Кредиты обмена на оформление и бонусы. Баланс: <b class="bal"></b></p><div class="g g4" id="rw"></div></section>
+
+<section class="view" id="v-plans"><h2>Бесплатно полноценно. Премиум добавляет инструменты</h2><p class="sub">Подписка нужна тем, кому важны аналитика и дополнительные настройки.</p>
+<div class="tog" role="group" aria-label="Период оплаты"><button id="pm" aria-pressed="true">В месяц</button><button id="py" aria-pressed="false">В год</button></div>
+<div class="g g4">
+<div class="card plan hot"><h3>Премиум</h3><div class="price"><span id="pp">1 190 ₸</span><small id="ps">в месяц за пользователя</small></div><ul><li>Расширенная аналитика прогресса</li><li>Статистика продуктивности</li><li>Настройки режима фокуса</li><li>История занятий и цели</li><li>Персональные рекомендации</li></ul><button class="btn" data-t="Оформление Премиума — демо">Оформить</button><div class="note">Платит родитель или совершеннолетний пользователь. Для несовершеннолетних нужно согласие родителя.</div></div>
+<div class="card plan"><h3>Партнёрство со школой</h3><div class="price">25 000 ₸<small>в месяц · год 250 000 ₸</small></div><ul><li>Закрытое учебное сообщество</li><li>Обмены между учениками</li><li>Групповой режим фокуса</li><li>Статистика классов, панель педагога</li><li>Аналитика без личных переписок</li></ul><button class="btn o" data-t="Заявка школы — демо">Запросить тест</button><div class="note">Первые две недели бесплатно.</div></div>
+<div class="card plan"><h3>Образовательные партнёрства</h3><div class="price">50 000–150 000 ₸<small>в месяц · прогноз</small></div><ul><li>Образовательные центры</li><li>Издательства</li><li>Организаторы олимпиад</li><li>Проекты и конкурсы</li></ul><button class="btn o" data-t="Заявка партнёра — демо">Стать партнёром</button><div class="note">Например, центр финансирует бесплатный челлендж по математике.</div></div>
+<div class="card plan"><h3>Спонсорские челленджи</h3><div class="price">30 000–100 000 ₸<small>за челлендж · гипотеза</small></div><ul><li>Английский за 7 дней</li><li>Неделя математики</li><li>Марафон чтения</li><li>Челлендж «Учимся вместе»</li></ul><button class="btn o" data-t="Заявка спонсора — демо">Спонсировать</button><div class="note">Спонсор покрывает расходы, участники занимаются бесплатно и получают кредиты обмена.</div></div>
+</div></section>
+</main></div>
+<div class="toast" id="ts" role="status"></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var S={credits:320,sessions:8,week:[90,120,100,95,140,105,100],own:[]},td=(new Date().getDay()+6)%7;
+try{var z=JSON.parse(localStorage.getItem("sx"));if(z&&z.week)S=z}catch(e){}
+function save(){try{localStorage.setItem("sx",JSON.stringify(S))}catch(e){}}
+function toast(t){var e=$("#ts");e.textContent=t;e.className="toast on";clearTimeout(toast.h);toast.h=setTimeout(function(){e.className="toast"},2400)}
+var SUB=["Математика","Английский","Физика","Химия","Информатика","Казахский"];
+var ST=[{n:"Алихан Н.",c:"9 класс",t:["Математика","Физика"],l:["Английский"],r:4.9,h:"Сегодня 18:00"},{n:"Айгерим С.",c:"10 класс",t:["Английский"],l:["Математика","Химия"],r:4.8,h:"Сегодня 19:30"},{n:"Дамир Т.",c:"8 класс",t:["Информатика","Математика"],l:["Английский","Казахский"],r:4.7,h:"Завтра 17:00"},{n:"Мадина К.",c:"11 класс",t:["Химия","Английский"],l:["Физика"],r:5.0,h:"Сегодня 20:00"},{n:"Тимур А.",c:"9 класс",t:["Казахский"],l:["Математика"],r:4.6,h:"Завтра 18:30"},{n:"Аружан Б.",c:"10 класс",t:["Английский","Казахский"],l:["Информатика","Математика"],r:4.9,h:"Сб 12:00"}];
+var R=[],P=null,done4=false;
+function opts(id,v){$(id).innerHTML=SUB.map(function(s){return '<option'+(s==v?' selected':'')+'>'+s+'</option>'}).join("")}
+opts("#mt","Математика");opts("#ml","Английский");
+function sc(s){return (s.t.indexOf($("#ml").value)>-1?1:0)+(s.l.indexOf($("#mt").value)>-1?1:0)}
+function chips(a,m){return a.map(function(x){return '<span class="chip'+(m?' m':'')+'">'+x+'</span>'}).join("")}
+function rx(){var q=$("#xq").value.toLowerCase(),po=$("#xp").checked;
+var L=ST.map(function(s,i){return {s:s,i:i,k:sc(s)}}).filter(function(o){var h=(o.s.n+o.s.t.join()+o.s.l.join()).toLowerCase();return h.indexOf(q)>-1&&(!po||o.k==2)}).sort(function(a,b){return b.k-a.k});
+$("#xl").innerHTML=L.length?L.map(function(o){var s=o.s,sent=R.some(function(r){return r.n==s.n});
+return '<div class="stu"><div class="av" style="background:hsl('+(250+o.i*28)+',60%,52%)">'+s.n[0]+'</div><div class="x"><b>'+s.n+'</b> · '+s.c+' · ⭐ '+s.r+(o.k==2?' <span class="chip m">Идеальный обмен</span>':o.k==1?' <span class="chip">Может помочь</span>':'')+'<div class="chips">Знает: '+chips(s.t)+' Хочет: '+chips(s.l,1)+'</div><small style="color:var(--mute)">Свободен: '+s.h+'</small></div><button class="btn s" data-r="'+s.n+'"'+(sent?' disabled':'')+'>'+(sent?'Отправлено':'Предложить обмен')+'</button></div>'}).join(""):'<p class="sub">Никого не нашли. Измените предметы или поиск.</p>';
+var st=done4?4:R.some(function(r){return r.st==2})?3:R.length?2:1;$$("#xs div").forEach(function(d,i){d.className=i<st?"on":""});
+$("#xr").innerHTML=R.length?R.map(function(r,i){return '<div class="stu" style="border:0;padding:8px 0"><div class="x"><b>'+r.n+'</b><br><small style="color:var(--mute)">'+(r.st==1?'Запрос отправлен':'Договорились об обмене')+'</small></div><button class="btn s" data-a="'+i+'">'+(r.st==1?'Партнёр согласился (демо)':'Начать сессию')+'</button></div>'}).join(""):'<p class="sub">Пока пусто. Нажмите «Предложить обмен» у любого ученика.</p>'}
+$("#xl").onclick=function(e){var n=e.target.getAttribute("data-r");if(n){R.push({n:n,st:1});done4=false;rx();toast("Запрос отправлен: "+n)}};
+$("#xr").onclick=function(e){var a=e.target.getAttribute("data-a");if(a===null)return;var r=R[a];if(r.st==1){r.st=2;rx()}else{P=r;location.hash="#focus"}};
+["#mt","#ml","#xq","#xp"].forEach(function(s){$(s).oninput=rx});
+/* TIMER */
+var SS=[["Знакомство и цели",180],["Обмен: первый объясняет",720],["Обмен: второй объясняет",720],["Итоги и оценка",180]];
+var T={st:SS,total:1800,left:1800,iv:null,brk:false};
+function sum(a){return a.reduce(function(x,y){return x+y[1]},0)}
+function pad(n){return (n<10?"0":"")+n}
+function fmt(s){return pad(Math.floor(s/60))+":"+pad(s%60)}
+function draw(){var el=T.total-T.left,acc=0,ix=T.st.length;for(var i=0;i<T.st.length;i++){acc+=T.st[i][1];if(el<acc){ix=i;break}}
+var run=!!T.iv;$("#clk").textContent=fmt(T.left);$(".mclk").textContent=fmt(T.left);
+$("#arc").style.strokeDashoffset=678.6*(el/T.total);
+var nm=T.left==T.total&&!run?"Готовы начать":T.left<=0?"Завершено":ix<T.st.length?T.st[ix][0]:"";$("#stl").textContent=nm;$(".mst").textContent=run?nm:(T.left<T.total&&T.left>0?"Пауза":nm);
+$(".mring").style.setProperty("--v",Math.round(100*el/T.total));
+$("#stg").innerHTML=T.st.map(function(s,i){return '<li class="'+(i<ix?"done":i==ix&&(run||el>0)?"on":"")+'"><span>'+s[0]+'</span><span>'+s[1]/60+' мин</span></li>'}).join("");
+$("#go").textContent=run?"Пауза":el>0&&T.left>0?"Продолжить":"Начать сессию";
+$("#fp").textContent=P?"Партнёр по сессии: "+P.n:"Сессия на 30 минут: таймер, этапы и никаких отвлекающих уведомлений."}
+function stop(){clearInterval(T.iv);T.iv=null}
+function setT(a,b){stop();T.st=a;T.brk=b;T.total=T.left=sum(a);$("#fm").textContent="";draw()}
+function fin(){stop();if(!T.brk){S.credits+=30;S.sessions++;S.week[td]+=30;save();done4=true;$("#fm").textContent="Сессия завершена: +30 кредитов обмена каждому участнику";rx();vals();toast("+30 кредитов")}else{$("#fm").textContent="Перерыв закончился. Пора учиться!"}draw()}
+$("#go").onclick=function(){if(T.iv){stop();draw();return}if(T.left<=0)setT(T.brk?[["Перерыв",300]]:SS,T.brk);
+var k=$("#dm").checked?60:1;T.iv=setInterval(function(){T.left=Math.max(0,T.left-k);if(T.left<=0)fin();else draw()},1000);draw()};
+$("#rs").onclick=function(){setT(SS,false)};$("#br").onclick=function(){setT([["Перерыв",300]],true)};
+/* VALUES */
+function vals(){var m=S.week.reduce(function(a,b){return a+b},0),f=Math.min(100,62+S.sessions*2);
+$$(".bal").forEach(function(e){e.textContent=S.credits});$$(".ss").forEach(function(e){e.textContent=S.sessions});$$(".hm").forEach(function(e){e.textContent=Math.floor(m/60)+" ч "+m%60+" м"});
+$$(".fring").forEach(function(e){e.style.setProperty("--v",f);e.firstChild.textContent=f+"%"});
+var mx=Math.max.apply(null,S.week);$("#bars").innerHTML=S.week.map(function(v,i){return '<div><i style="height:'+Math.round(v/mx*130)+'px'+(i==td?';background:var(--p)':'')+'"></i>'+["Пн","Вт","Ср","Чт","Пт","Сб","Вс"][i]+'<br>'+v+'</div>'}).join("");rw()}
+var RW=[["🌙","Тема «Тёмная ночь»",150],["🖼","Рамка профиля",100],["🎖","Значок «Фокус-мастер»",250],["💎","Премиум на 1 неделю",400]];
+function rw(){$("#rw").innerHTML=RW.map(function(r,i){var o=S.own.indexOf(i)>-1;return '<div class="card" style="text-align:center"><div style="font-size:40px">'+r[0]+'</div><h3>'+r[1]+'</h3><p class="sub" style="margin:0 0 12px">'+r[2]+' кредитов</p><button class="btn s" data-b="'+i+'"'+(o||S.credits<r[2]?' disabled':'')+'>'+(o?'Получено':S.credits<r[2]?'Не хватает':'Получить')+'</button></div>'}).join("")}
+$("#rw").onclick=function(e){var i=e.target.getAttribute("data-b");if(i===null)return;S.credits-=RW[i][2];S.own.push(+i);save();vals();toast("Награда получена")};
+/* PLANS */
+function per(y){$("#pm").setAttribute("aria-pressed",!y);$("#py").setAttribute("aria-pressed",y);$("#pp").textContent=y?"9 990 ₸":"1 190 ₸";$("#ps").textContent=y?"в год · на 4 290 ₸ выгоднее, чем 12 месяцев":"в месяц за пользователя"}
+$("#pm").onclick=function(){per(false)};$("#py").onclick=function(){per(true)};
+$("#v-plans").onclick=function(e){var t=e.target.getAttribute("data-t");if(t)toast(t)};
+$$("[data-q]").forEach(function(b){b.onclick=function(){$("#xq").value=b.getAttribute("data-q");rx();location.hash="#exchange"}});
+$("#gs").onkeydown=function(e){if(e.key=="Enter"){$("#xq").value=this.value;rx();location.hash="#exchange"}};
+/* ROUTER */
+function route(){var h=(location.hash||"#home").slice(1);if(!$("#v-"+h))h="home";$$(".view").forEach(function(v){v.className="view"+(v.id=="v-"+h?" on":"")});$$(".side a.n").forEach(function(a){a.className="n"+(a.getAttribute("data-v")==h?" on":"")});window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();rx();vals();draw();
+})();
+</script>
+</body>
+</html>
